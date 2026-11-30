@@ -2,11 +2,20 @@
 import tkinter as tk
 from tkinter import messagebox, simpledialog, ttk
 
-from ..domain.exceptions import PharmacyError, ValidationError
+from ..domain.exceptions import PharmacyError
 from .lowstock_frame import LowStockFrame
 from .medicine_frame import MedicineFrame
 from .prescription_frame import PrescriptionFrame
 from .stock_frame import StockFrame
+from .theme import (
+    BG_CANVAS,
+    BG_SURFACE,
+    BORDER_COLOR,
+    ERROR_FG,
+    FONT_SMALL,
+    SUCCESS_FG,
+    apply_theme,
+)
 from .validators import code_from_choice
 
 
@@ -17,12 +26,12 @@ class MainWindow(tk.Tk):
         super().__init__()
         self.svc = services                      # the only door into the domain and database
         self.title("UCU Campus Pharmacy System")
-        self.geometry("1040x680")
-        self.minsize(940, 600)
+        self.geometry("1080x700")
+        self.minsize(960, 620)
         self.branch_var = tk.StringVar()
         self.staff_var = tk.StringVar(value="ST-01")   # fictional staff id
         self.status_var = tk.StringVar(value="Ready.")
-        self._style()
+        apply_theme(self)
         self._build_topbar()
         self._build_tabs()
         self._build_statusbar()
@@ -30,37 +39,60 @@ class MainWindow(tk.Tk):
         self.refresh_all()
 
     # ------------------------------------------------------------ layout
-    def _style(self):
-        style = ttk.Style(self)
-        style.theme_use("clam")
-        style.configure("Treeview", rowheight=24, font=("Helvetica", 10))
-        style.configure("Treeview.Heading", font=("Helvetica", 10, "bold"))
-        style.configure("TNotebook.Tab", padding=(14, 6), font=("Helvetica", 10, "bold"))
-        style.configure("Accent.TButton", font=("Helvetica", 10, "bold"))
-
     def _build_topbar(self):
-        bar = ttk.Frame(self, padding=(10, 8))
+        header_wrap = tk.Frame(self, bg=BG_SURFACE)
+        header_wrap.pack(fill="x")
+
+        bar = ttk.Frame(header_wrap, style="TopBar.TFrame", padding=(18, 12))
         bar.pack(fill="x")
-        ttk.Label(bar, text="Branch:").pack(side="left")
-        self.branch_box = ttk.Combobox(bar, textvariable=self.branch_var, state="readonly", width=28)
-        self.branch_box.pack(side="left", padx=(4, 6))
+
+        ttk.Label(bar, text="UCU Campus Pharmacy", style="AppTitle.TLabel").pack(side="left")
+
+        # Right-aligned active context controls
+        controls = ttk.Frame(bar, style="TopBar.TFrame")
+        controls.pack(side="right")
+
+        ttk.Label(controls, text="ACTIVE BRANCH", style="TopBar.TLabel").pack(side="left", padx=(0, 6))
+        self.branch_box = ttk.Combobox(controls, textvariable=self.branch_var, state="readonly", width=26)
+        self.branch_box.pack(side="left", padx=(0, 8))
         self.branch_box.bind("<<ComboboxSelected>>", lambda _e: self.refresh_all())
-        ttk.Button(bar, text="New branch", command=self.on_new_branch).pack(side="left")
-        ttk.Label(bar, text="Staff ID:").pack(side="left", padx=(24, 0))
-        ttk.Entry(bar, textvariable=self.staff_var, width=10).pack(side="left", padx=4)
+        ttk.Button(controls, text="+ Branch", command=self.on_new_branch).pack(side="left", padx=(0, 20))
+
+        ttk.Label(controls, text="STAFF ID", style="TopBar.TLabel").pack(side="left", padx=(0, 6))
+        ttk.Entry(controls, textvariable=self.staff_var, width=10).pack(side="left")
+
+        tk.Frame(header_wrap, bg=BORDER_COLOR, height=1).pack(fill="x")
 
     def _build_tabs(self):
-        self.notebook = ttk.Notebook(self)
-        self.notebook.pack(fill="both", expand=True, padx=10, pady=(0, 6))
-        self.frames = [MedicineFrame(self.notebook, self), StockFrame(self.notebook, self),
-                       PrescriptionFrame(self.notebook, self), LowStockFrame(self.notebook, self)]
+        container = tk.Frame(self, bg=BG_CANVAS)
+        container.pack(fill="both", expand=True, padx=18, pady=(14, 10))
+
+        self.notebook = ttk.Notebook(container)
+        self.notebook.pack(fill="both", expand=True)
+        self.frames = [
+            MedicineFrame(self.notebook, self),
+            StockFrame(self.notebook, self),
+            PrescriptionFrame(self.notebook, self),
+            LowStockFrame(self.notebook, self),
+        ]
         for frame, title in zip(self.frames, ("Medicines", "Stock", "Prescriptions", "Low Stock")):
             self.notebook.add(frame, text=title)
 
     def _build_statusbar(self):
-        self.status_label = tk.Label(self, textvariable=self.status_var, anchor="w", relief="sunken",
-                                     bd=1, padx=8, pady=3, fg="#1b5e20")
-        self.status_label.pack(fill="x", side="bottom")
+        footer = tk.Frame(self, bg=BG_SURFACE)
+        footer.pack(fill="x", side="bottom")
+        tk.Frame(footer, bg=BORDER_COLOR, height=1).pack(fill="x")
+        self.status_label = tk.Label(
+            footer,
+            textvariable=self.status_var,
+            anchor="w",
+            bg=BG_SURFACE,
+            fg=SUCCESS_FG,
+            font=FONT_SMALL,
+            padx=18,
+            pady=6,
+        )
+        self.status_label.pack(fill="x")
 
     # ------------------------------------------------------------ shared state
     @property
@@ -82,7 +114,7 @@ class MainWindow(tk.Tk):
     # ------------------------------------------------------------ feedback
     def set_status(self, message: str, error: bool = False):
         self.status_var.set(message)
-        self.status_label.configure(fg="#b71c1c" if error else "#1b5e20")
+        self.status_label.configure(fg=ERROR_FG if error else SUCCESS_FG)
 
     def run(self, action, error_title: str = "Action rejected") -> bool:
         """Run one user action. A PharmacyError becomes a dialog plus a red status line.
