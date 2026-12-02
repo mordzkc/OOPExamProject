@@ -1,142 +1,335 @@
-<mxfile host="app.diagrams.net" agent="ChatGPT">
-  <diagram id="campus-pharmacy-uml" name="Campus Pharmacy UML">
-    <mxGraphModel dx="1773" dy="660" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1250" math="0" shadow="0">
+<mxfile host="Electron">
+  <diagram id="uml-dark" name="Domain model (dark)">
+    <mxGraphModel dx="2000" dy="1386" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="1450" background="#000000" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="Medicine" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;&lt;i&gt;«abstract» Medicine&lt;/i&gt;&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;- _code: str&lt;br/&gt;- _name: str&lt;br/&gt;- _unit_price: float&lt;br/&gt;- _reorder_level: int&lt;hr/&gt;&lt;b&gt;Methods&lt;/b&gt;&lt;br/&gt;+ code, name (properties)&lt;br/&gt;+ unit_price (validating setter)&lt;br/&gt;+ reorder_level (validating setter)&lt;br/&gt;+ validate_dispense() {abstract}&lt;br/&gt;+ max_quantity_per_line {abstract}&lt;br/&gt;- _check_positive()" vertex="1">
-          <mxGeometry height="220" width="260" x="40" y="60" as="geometry" />
+        <mxCell id="Medicine" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=44;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;&lt;abstract&gt;&gt;&lt;br&gt;&lt;b&gt;Medicine&lt;/b&gt;" vertex="1">
+          <mxGeometry height="238" width="340" x="330" y="30" as="geometry" />
         </mxCell>
-        <mxCell id="OrdinaryMedicine" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;OrdinaryMedicine&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;+ CATEGORY = &quot;ORDINARY&quot;&lt;hr/&gt;&lt;b&gt;Methods&lt;/b&gt;&lt;br/&gt;+ validate_dispense()&lt;br/&gt;+ max_quantity_per_line = None" vertex="1">
-          <mxGeometry height="115" width="250" x="360" y="60" as="geometry" />
+        <mxCell id="Medicine_a0" parent="Medicine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_code: str {unique}" vertex="1">
+          <mxGeometry height="20" width="340" y="44" as="geometry" />
         </mxCell>
-        <mxCell id="ControlledMedicine" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;ControlledMedicine&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;+ CATEGORY = &quot;CONTROLLED&quot;&lt;br/&gt;+ MAX_PER_LINE = 30&lt;hr/&gt;&lt;b&gt;Methods&lt;/b&gt;&lt;br/&gt;+ validate_dispense()&lt;br/&gt;+ max_quantity_per_line = 30" vertex="1">
-          <mxGeometry height="135" width="250" x="370" y="195" as="geometry" />
+        <mxCell id="Medicine_a1" parent="Medicine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_name: str" vertex="1">
+          <mxGeometry height="20" width="340" y="64" as="geometry" />
         </mxCell>
-        <mxCell id="NarcoticMedicine" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;NarcoticMedicine&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;+ MAX_PER_LINE = 10&lt;br/&gt;+ is_high_alert: bool&lt;hr/&gt;&lt;b&gt;Methods&lt;/b&gt;&lt;br/&gt;+ validate_dispense()&lt;br/&gt;+ high-alert check" vertex="1">
-          <mxGeometry height="140" width="250" x="680" y="190" as="geometry" />
+        <mxCell id="Medicine_a2" parent="Medicine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_unit_price: float" vertex="1">
+          <mxGeometry height="20" width="340" y="84" as="geometry" />
         </mxCell>
-        <mxCell id="PrescriberAllowList" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;PrescriberAllowList&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;- codes: frozenset&lt;hr/&gt;&lt;b&gt;Methods&lt;/b&gt;&lt;br/&gt;+ is_authorised(code): bool" vertex="1">
-          <mxGeometry height="110" width="250" x="680" y="390" as="geometry" />
+        <mxCell id="Medicine_a3" parent="Medicine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_reorder_level: int" vertex="1">
+          <mxGeometry height="20" width="340" y="104" as="geometry" />
         </mxCell>
-        <mxCell id="Branch" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;Branch&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;- branch_id: int&lt;br/&gt;- name: str&lt;br/&gt;- location: str&lt;hr/&gt;&lt;b&gt;Methods&lt;/b&gt;&lt;br/&gt;+ read-only properties" vertex="1">
-          <mxGeometry height="120" width="250" x="40" y="390" as="geometry" />
+        <mxCell id="Medicine_sep" parent="Medicine" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="8" width="340" y="124" as="geometry" />
         </mxCell>
-        <mxCell id="StockItem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;StockItem&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;- branch_id: int&lt;br/&gt;- medicine_code: str&lt;br/&gt;- _quantity: int&lt;br/&gt;- max_capacity: int&lt;hr/&gt;&lt;b&gt;Methods&lt;/b&gt;&lt;br/&gt;+ add(quantity)&lt;br/&gt;+ remove(quantity)&lt;br/&gt;+ quantity (read-only)" vertex="1">
-          <mxGeometry height="170" width="250" x="360" y="390" as="geometry" />
+        <mxCell id="Medicine_m4" parent="Medicine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+unit_price (property, &amp;gt; 0)" vertex="1">
+          <mxGeometry height="20" width="340" y="132" as="geometry" />
         </mxCell>
-        <mxCell id="Prescription" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;Prescription&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;- id: int&lt;br/&gt;- patient_id: str&lt;br/&gt;- branch_id: int&lt;br/&gt;- prescriber_code: str&lt;br/&gt;- status: PrescriptionStatus&lt;br/&gt;- lines: list[PrescriptionLine]&lt;hr/&gt;&lt;b&gt;Methods&lt;/b&gt;&lt;br/&gt;+ add_line()&lt;br/&gt;+ ensure_dispensable()&lt;br/&gt;+ mark_dispensed()&lt;br/&gt;+ cancel()" vertex="1">
-          <mxGeometry height="220" width="270" x="40" y="650" as="geometry" />
+        <mxCell id="Medicine_m5" parent="Medicine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+reorder_level (property, &amp;gt;= 0)" vertex="1">
+          <mxGeometry height="20" width="340" y="152" as="geometry" />
         </mxCell>
-        <mxCell id="PrescriptionLine" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;PrescriptionLine&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;- medicine_code: str&lt;br/&gt;- quantity: int&lt;hr/&gt;&lt;b&gt;Methods&lt;/b&gt;&lt;br/&gt;+ validate quantity &gt; 0" vertex="1">
-          <mxGeometry height="110" width="250" x="360" y="650" as="geometry" />
+        <mxCell id="Medicine_m6" parent="Medicine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+validate_dispense(qty, by, allow)" vertex="1">
+          <mxGeometry height="20" width="340" y="172" as="geometry" />
         </mxCell>
-        <mxCell id="PrescriptionStatus" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;«enumeration» PrescriptionStatus&lt;/b&gt;&lt;hr/&gt;PENDING&lt;br/&gt;DISPENSED&lt;br/&gt;CANCELLED" vertex="1">
-          <mxGeometry height="115" width="230" x="680" y="650" as="geometry" />
+        <mxCell id="Medicine_m7" parent="Medicine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+max_quantity_per_line" vertex="1">
+          <mxGeometry height="20" width="340" y="192" as="geometry" />
         </mxCell>
-        <mxCell id="LowStockItem" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;LowStockItem&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;Attributes&lt;/b&gt;&lt;br/&gt;- branch&lt;br/&gt;- medicine&lt;br/&gt;- quantity&lt;br/&gt;- reorder_level&lt;br/&gt;- severity&lt;br/&gt;- suggested_reorder&lt;hr/&gt;&lt;i&gt;Report data object&lt;/i&gt;" vertex="1">
-          <mxGeometry height="150" width="270" x="40" y="900" as="geometry" />
+        <mxCell id="Medicine_m8" parent="Medicine" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+category" vertex="1">
+          <mxGeometry height="20" width="340" y="212" as="geometry" />
         </mxCell>
-        <mxCell id="LowStockSeverity" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;«enumeration» Severity&lt;/b&gt;&lt;hr/&gt;LOW&lt;br/&gt;CRITICAL" vertex="1">
-          <mxGeometry height="100" width="250" x="360" y="900" as="geometry" />
+        <mxCell id="Ordinary" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;OrdinaryMedicine&lt;/b&gt;" vertex="1">
+          <mxGeometry height="144" width="230" x="20" y="360" as="geometry" />
         </mxCell>
-        <mxCell id="AuditEntry" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;AuditEntry (Extension)&lt;/b&gt;&lt;hr/&gt;- timestamp&lt;br/&gt;- staff_id&lt;br/&gt;- action&lt;br/&gt;- detail" vertex="1">
-          <mxGeometry height="120" width="250" x="680" y="900" as="geometry" />
+        <mxCell id="Ordinary_a0" parent="Ordinary" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="CATEGORY = &#39;ORDINARY&#39;" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
         </mxCell>
-        <mxCell id="StockTransfer" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;StockTransfer (Extension)&lt;/b&gt;&lt;hr/&gt;- from_branch&lt;br/&gt;- to_branch&lt;br/&gt;- medicine_code&lt;br/&gt;- quantity&lt;hr/&gt;+ validate()" vertex="1">
-          <mxGeometry height="120" width="250" x="1000" y="900" as="geometry" />
+        <mxCell id="Ordinary_sep" parent="Ordinary" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="MedicineService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;MedicineService&lt;/b&gt;&lt;hr/&gt;- MedicineRepository&lt;hr/&gt;+ register()" vertex="1">
-          <mxGeometry height="120" width="250" x="1000" y="40" as="geometry" />
+        <mxCell id="Ordinary_m1" parent="Ordinary" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+validate_dispense()" vertex="1">
+          <mxGeometry height="20" width="230" y="58" as="geometry" />
         </mxCell>
-        <mxCell id="StockService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;StockService&lt;/b&gt;&lt;hr/&gt;- StockRepository&lt;hr/&gt;+ receive()" vertex="1">
-          <mxGeometry height="120" width="240" x="1300" y="40" as="geometry" />
+        <mxCell id="Ordinary_m2" parent="Ordinary" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="&amp;nbsp;qty&amp;nbsp;&amp;gt;&amp;nbsp;0&amp;nbsp;only" vertex="1">
+          <mxGeometry height="20" width="230" y="78" as="geometry" />
         </mxCell>
-        <mxCell id="PrescriptionService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;PrescriptionService&lt;/b&gt;&lt;hr/&gt;- PrescriptionRepository&lt;hr/&gt;+ create()&lt;br/&gt;+ cancel()" vertex="1">
-          <mxGeometry height="125" width="250" x="1000" y="220" as="geometry" />
+        <mxCell id="Ordinary_m3" parent="Ordinary" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+max_quantity_per_line" vertex="1">
+          <mxGeometry height="20" width="230" y="98" as="geometry" />
         </mxCell>
-        <mxCell id="DispensingService" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;DispensingService&lt;/b&gt;&lt;hr/&gt;- repositories/services&lt;hr/&gt;+ dispense()&lt;br/&gt;+ validates lines&lt;br/&gt;+ atomic stock update" vertex="1">
-          <mxGeometry height="145" width="260" x="1300" y="220" as="geometry" />
+        <mxCell id="Ordinary_m4" parent="Ordinary" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="&amp;nbsp;returns&amp;nbsp;None" vertex="1">
+          <mxGeometry height="20" width="230" y="118" as="geometry" />
         </mxCell>
-        <mxCell id="MedicineRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;MedicineRepository&lt;/b&gt;&lt;hr/&gt;- Database&lt;hr/&gt;+ get()&lt;br/&gt;+ add()&lt;br/&gt;+ save()" vertex="1">
-          <mxGeometry height="115" width="250" x="1000" y="430" as="geometry" />
+        <mxCell id="Controlled" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;ControlledMedicine&lt;/b&gt;" vertex="1">
+          <mxGeometry height="144" width="230" x="350" y="360" as="geometry" />
         </mxCell>
-        <mxCell id="StockRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;StockRepository&lt;/b&gt;&lt;hr/&gt;- Database&lt;hr/&gt;+ get()&lt;br/&gt;+ save()" vertex="1">
-          <mxGeometry height="115" width="240" x="1300" y="430" as="geometry" />
+        <mxCell id="Controlled_a0" parent="Controlled" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="CATEGORY = &#39;CONTROLLED&#39;" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
         </mxCell>
-        <mxCell id="PrescriptionRepository" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;PrescriptionRepository&lt;/b&gt;&lt;hr/&gt;- Database&lt;hr/&gt;+ get()&lt;br/&gt;+ add()&lt;br/&gt;+ save()" vertex="1">
-          <mxGeometry height="115" width="250" x="1000" y="600" as="geometry" />
+        <mxCell id="Controlled_a1" parent="Controlled" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="MAX_PER_LINE = 30" vertex="1">
+          <mxGeometry height="20" width="230" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="Database" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=8;spacingTop=6;fillColor=#ffffff;strokeColor=#333333;fontSize=12;" value="&lt;b&gt;Database&lt;/b&gt;&lt;hr/&gt;- connection&lt;hr/&gt;+ transaction()&lt;br/&gt;+ schema / seed" vertex="1">
-          <mxGeometry height="115" width="240" x="1300" y="600" as="geometry" />
+        <mxCell id="Controlled_sep" parent="Controlled" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="70" as="geometry" />
         </mxCell>
-        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;" value="&lt;b&gt;Multi-Branch Campus Pharmacy Inventory, Dispensing and Reporting System — UML Class Diagram&lt;/b&gt;" vertex="1">
-          <mxGeometry height="35" width="1000" x="40" y="5" as="geometry" />
+        <mxCell id="Controlled_m2" parent="Controlled" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+validate_dispense()" vertex="1">
+          <mxGeometry height="20" width="230" y="78" as="geometry" />
         </mxCell>
-        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacing=8;fillColor=#f5f5f5;strokeColor=#999999;fontSize=12;" value="&lt;b&gt;Relationship key&lt;/b&gt;&lt;br/&gt;Solid line + hollow triangle = inheritance &amp;nbsp; | &amp;nbsp; Filled diamond = composition&lt;br/&gt;Solid line = association &amp;nbsp; | &amp;nbsp; Dashed arrow = dependency / uses&lt;br/&gt;&lt;i&gt;Extension classes are optional features, not core requirements.&lt;/i&gt;" vertex="1">
-          <mxGeometry height="75" width="550" x="1000" y="1100" as="geometry" />
+        <mxCell id="Controlled_m3" parent="Controlled" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="&amp;nbsp;allow-list&amp;nbsp;+&amp;nbsp;cap" vertex="1">
+          <mxGeometry height="20" width="230" y="98" as="geometry" />
         </mxCell>
-        <mxCell id="2" edge="1" parent="1" source="OrdinaryMedicine" style="endArrow=block;endFill=0;html=1;strokeWidth=1.5;" target="Medicine" value="">
+        <mxCell id="Controlled_m4" parent="Controlled" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+max_quantity_per_line" vertex="1">
+          <mxGeometry height="20" width="230" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;StockItem&lt;/b&gt;" vertex="1">
+          <mxGeometry height="184" width="230" x="740" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock_a0" parent="Stock" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_branch_id: str" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock_a1" parent="Stock" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_medicine_code: str" vertex="1">
+          <mxGeometry height="20" width="230" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock_a2" parent="Stock" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_quantity: int (&amp;gt;= 0)" vertex="1">
+          <mxGeometry height="20" width="230" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock_a3" parent="Stock" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_max_capacity: int" vertex="1">
+          <mxGeometry height="20" width="230" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock_sep" parent="Stock" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock_m4" parent="Stock" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+quantity (read-only)" vertex="1">
+          <mxGeometry height="20" width="230" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock_m5" parent="Stock" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+add(qty)" vertex="1">
+          <mxGeometry height="20" width="230" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="Stock_m6" parent="Stock" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+remove(qty)" vertex="1">
+          <mxGeometry height="20" width="230" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="Allow" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;PrescriberAllowList&lt;/b&gt;" vertex="1">
+          <mxGeometry height="104" width="230" x="20" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="Allow_a0" parent="Allow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_codes: frozenset[str]" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Allow_sep" parent="Allow" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Allow_m1" parent="Allow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+is_authorised(code)" vertex="1">
+          <mxGeometry height="20" width="230" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="Allow_m2" parent="Allow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="&amp;nbsp;-&amp;gt;&amp;nbsp;bool" vertex="1">
+          <mxGeometry height="20" width="230" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="Narcotic" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;NarcoticMedicine&lt;/b&gt;" vertex="1">
+          <mxGeometry height="144" width="230" x="350" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="Narcotic_a0" parent="Narcotic" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="CATEGORY = &#39;NARCOTIC&#39;" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Narcotic_a1" parent="Narcotic" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="MAX_PER_LINE = 10" vertex="1">
+          <mxGeometry height="20" width="230" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Narcotic_sep" parent="Narcotic" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Narcotic_m2" parent="Narcotic" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+validate_dispense()" vertex="1">
+          <mxGeometry height="20" width="230" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="Narcotic_m3" parent="Narcotic" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="&amp;nbsp;super()&amp;nbsp;+&amp;nbsp;audit&amp;nbsp;flag" vertex="1">
+          <mxGeometry height="20" width="230" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="Narcotic_m4" parent="Narcotic" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+is_high_alert -&amp;gt; True" vertex="1">
+          <mxGeometry height="20" width="230" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="Branch" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;Branch&lt;/b&gt;" vertex="1">
+          <mxGeometry height="96" width="230" x="740" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="Branch_a0" parent="Branch" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_branch_id: str {unique}" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Branch_a1" parent="Branch" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_name: str" vertex="1">
+          <mxGeometry height="20" width="230" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Branch_a2" parent="Branch" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_location: str" vertex="1">
+          <mxGeometry height="20" width="230" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;Prescription&lt;/b&gt;" vertex="1">
+          <mxGeometry height="264" width="236" x="350" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_a0" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_id: int" vertex="1">
+          <mxGeometry height="20" width="236" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_a1" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_patient_id: str" vertex="1">
+          <mxGeometry height="20" width="236" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_a2" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_branch_id: str" vertex="1">
+          <mxGeometry height="20" width="236" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_a3" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_prescriber_code: str" vertex="1">
+          <mxGeometry height="20" width="236" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_a4" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_status: PrescriptionStatus" vertex="1">
+          <mxGeometry height="20" width="236" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_a5" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_lines: list" vertex="1">
+          <mxGeometry height="20" width="236" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_sep" parent="Rx" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="8" width="236" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_m6" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+add_line(code, qty)" vertex="1">
+          <mxGeometry height="20" width="236" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_m7" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+ensure_dispensable()" vertex="1">
+          <mxGeometry height="20" width="236" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_m8" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+mark_dispensed()" vertex="1">
+          <mxGeometry height="20" width="236" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_m9" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+cancel()" vertex="1">
+          <mxGeometry height="20" width="236" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="Rx_m10" parent="Rx" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+status (read-only)" vertex="1">
+          <mxGeometry height="20" width="236" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="Line" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;PrescriptionLine&lt;/b&gt;" vertex="1">
+          <mxGeometry height="76" width="230" x="20" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="Line_a0" parent="Line" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_medicine_code: str" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Line_a1" parent="Line" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_quantity: int (&amp;gt; 0)" vertex="1">
+          <mxGeometry height="20" width="230" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Status" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=44;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;&lt;enumeration&gt;&gt;&lt;br&gt;&lt;b&gt;PrescriptionStatus&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="230" x="740" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="Status_a0" parent="Status" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="PENDING" vertex="1">
+          <mxGeometry height="20" width="230" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="Status_a1" parent="Status" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="DISPENSED" vertex="1">
+          <mxGeometry height="20" width="230" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="Status_a2" parent="Status" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="CANCELLED" vertex="1">
+          <mxGeometry height="20" width="230" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="Audit" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;AuditEntry&lt;/b&gt;" vertex="1">
+          <mxGeometry height="116" width="230" x="20" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="Audit_a0" parent="Audit" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_timestamp: str" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Audit_a1" parent="Audit" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_staff_id: str" vertex="1">
+          <mxGeometry height="20" width="230" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Audit_a2" parent="Audit" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_action: str" vertex="1">
+          <mxGeometry height="20" width="230" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Audit_a3" parent="Audit" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_detail: str" vertex="1">
+          <mxGeometry height="20" width="230" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Transfer" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;dashed=1;dashPattern=8 6;" value="&lt;b&gt;StockTransfer (Extension)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="144" width="230" x="350" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="Transfer_a0" parent="Transfer" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_from_branch: str" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Transfer_a1" parent="Transfer" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_to_branch: str" vertex="1">
+          <mxGeometry height="20" width="230" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Transfer_a2" parent="Transfer" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_medicine_code: str" vertex="1">
+          <mxGeometry height="20" width="230" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Transfer_a3" parent="Transfer" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="-_quantity: int" vertex="1">
+          <mxGeometry height="20" width="230" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Transfer_sep" parent="Transfer" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;rotatable=0;strokeColor=#ffffff;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="Transfer_m4" parent="Transfer" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+validate()" vertex="1">
+          <mxGeometry height="20" width="230" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="Low" parent="1" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=30;horizontal=1;collapsible=0;fillColor=none;swimlaneFillColor=none;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=15;fontFamily=Courier New;" value="&lt;b&gt;LowStockItem&lt;/b&gt;" vertex="1">
+          <mxGeometry height="116" width="230" x="740" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="Low_a0" parent="Low" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+branch_id, medicine_code" vertex="1">
+          <mxGeometry height="20" width="230" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="Low_a1" parent="Low" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+quantity, reorder_level" vertex="1">
+          <mxGeometry height="20" width="230" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="Low_a2" parent="Low" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+severity: LOW|CRITICAL" vertex="1">
+          <mxGeometry height="20" width="230" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Low_a3" parent="Low" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontColor=#ffffff;fontSize=13;fontFamily=Courier New;" value="+suggested_reorder: int" vertex="1">
+          <mxGeometry height="20" width="230" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="Ordinary" style="html=1;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=13;labelBackgroundColor=none;endSize=12;startSize=12;endArrow=block;endFill=0;" target="Medicine" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="3" edge="1" parent="1" source="ControlledMedicine" style="endArrow=block;endFill=0;html=1;strokeWidth=1.5;" target="Medicine" value="">
+        <mxCell id="e2" edge="1" parent="1" source="Controlled" style="html=1;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=13;labelBackgroundColor=none;endSize=12;startSize=12;endArrow=block;endFill=0;" target="Medicine" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="4" edge="1" parent="1" source="NarcoticMedicine" style="endArrow=block;endFill=0;html=1;strokeWidth=1.5;" target="ControlledMedicine" value="">
+        <mxCell id="e3" edge="1" parent="1" source="Narcotic" style="html=1;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=13;labelBackgroundColor=none;endSize=12;startSize=12;endArrow=block;endFill=0;" target="Controlled" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="5" edge="1" parent="1" source="Branch" style="startArrow=diamond;startFill=1;endArrow=none;html=1;" target="StockItem" value="1  ◆  0..*">
+        <mxCell id="e4" edge="1" parent="1" source="Narcotic" style="html=1;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=13;labelBackgroundColor=none;endSize=12;startSize=12;endArrow=open;endFill=0;dashed=1;" target="Allow" value="uses">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="6" edge="1" parent="1" source="Prescription" style="startArrow=diamond;startFill=1;endArrow=none;html=1;" target="PrescriptionLine" value="1  ◆  1..*">
+        <mxCell id="e5" edge="1" parent="1" source="Stock" style="html=1;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=13;labelBackgroundColor=none;endSize=12;startSize=12;endArrow=open;endFill=0;" target="Medicine" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="7" edge="1" parent="1" source="StockItem" style="endArrow=open;html=1;" target="Medicine" value="refers to 1">
+        <mxCell id="e5_l0" connectable="0" parent="e5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#ffffff;fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="*" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5_l1" connectable="0" parent="e5" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#ffffff;fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Branch" style="html=1;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=13;labelBackgroundColor=none;endSize=12;startSize=12;startArrow=diamond;startFill=1;endArrow=none;" target="Stock" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="8" edge="1" parent="1" source="Prescription" style="endArrow=open;html=1;" target="Branch" value="refers to 1">
+        <mxCell id="e6_l0" connectable="0" parent="e6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#ffffff;fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6_l1" connectable="0" parent="e6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#ffffff;fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="*" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="Rx" style="html=1;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=13;labelBackgroundColor=none;endSize=12;startSize=12;endArrow=none;" target="Branch" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="9" edge="1" parent="1" source="PrescriptionLine" style="endArrow=open;html=1;" target="Medicine" value="refers to 1">
+        <mxCell id="e7_l0" connectable="0" parent="e7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#ffffff;fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="*" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7_l1" connectable="0" parent="e7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#ffffff;fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="Rx" style="html=1;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=13;labelBackgroundColor=none;endSize=12;startSize=12;startArrow=diamond;startFill=1;endArrow=none;" target="Line" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="10" edge="1" parent="1" source="ControlledMedicine" style="dashed=1;endArrow=open;html=1;" target="PrescriberAllowList" value="uses">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e8_l0" connectable="0" parent="e8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#ffffff;fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.8" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="11" edge="1" parent="1" source="LowStockItem" style="dashed=1;endArrow=open;html=1;" target="StockItem" value="derived from">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="e8_l1" connectable="0" parent="e8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#ffffff;fontSize=14;fontStyle=1;labelBackgroundColor=none;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.8" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="12" edge="1" parent="1" source="LowStockItem" style="dashed=1;endArrow=open;html=1;" target="LowStockSeverity" value="uses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="13" edge="1" parent="1" source="Prescription" style="endArrow=open;html=1;" target="PrescriptionStatus" value="status">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="14" edge="1" parent="1" source="MedicineService" style="dashed=1;endArrow=open;html=1;" target="MedicineRepository" value="uses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="15" edge="1" parent="1" source="StockService" style="dashed=1;endArrow=open;html=1;" target="StockRepository" value="uses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="16" edge="1" parent="1" source="PrescriptionService" style="dashed=1;endArrow=open;html=1;" target="PrescriptionRepository" value="uses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="17" edge="1" parent="1" source="DispensingService" style="dashed=1;endArrow=open;html=1;" target="MedicineRepository" value="uses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="18" edge="1" parent="1" source="DispensingService" style="dashed=1;endArrow=open;html=1;" target="StockRepository" value="uses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="19" edge="1" parent="1" source="DispensingService" style="dashed=1;endArrow=open;html=1;" target="PrescriptionRepository" value="uses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="20" edge="1" parent="1" source="MedicineRepository" style="dashed=1;endArrow=open;html=1;" target="Database" value="uses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="21" edge="1" parent="1" source="StockRepository" style="dashed=1;endArrow=open;html=1;" target="Database" value="uses">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="22" edge="1" parent="1" source="PrescriptionRepository" style="dashed=1;endArrow=open;html=1;" target="Database" value="uses">
+        <mxCell id="e9" edge="1" parent="1" source="Rx" style="html=1;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontSize=13;labelBackgroundColor=none;endSize=12;startSize=12;endArrow=open;endFill=0;" target="Status" value="has">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
