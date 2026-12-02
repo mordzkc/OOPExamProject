@@ -9,8 +9,8 @@ CATEGORIES = ("ORDINARY", "CONTROLLED", "NARCOTIC")
 
 
 class MedicineFrame(ttk.Frame):
-    def _init_(self, parent, app):
-        super()._init_(parent, padding=16)
+    def __init__(self, parent, app):
+        super().__init__(parent, padding=16)
         self.app = app
         self.code, self.name = tk.StringVar(), tk.StringVar()
         self.price, self.reorder = tk.StringVar(), tk.StringVar(value="0")
