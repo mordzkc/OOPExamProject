@@ -1,0 +1,15 @@
+# Dependency list - Multi-Branch Campus Pharmacy System (CSC2105)
+#
+# This project uses the Python 3.10+ STANDARD LIBRARY ONLY.
+# There are no third-party packages to install, so `pip install` is not required.
+#
+# Standard-library modules used:
+#   tkinter      desktop GUI (ttk "clam" theme)
+#   sqlite3      persistence and transactions
+#   unittest     automated tests
+#   unittest.mock, tempfile, argparse, pathlib, dataclasses, enum, abc,
+#   contextlib, datetime, math, re, types   (supporting modules)
+#
+# Platform note: on some Linux distributions tkinter is a separate system package:
+#   Debian/Ubuntu:  sudo apt install python3-tk
+#   Fedora:         sudo dnf install python3-tkinter
